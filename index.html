@@ -1,521 +1,374 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nayasha Shilpakar — Game Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nayasha Shilpakar | 3D Game Artist & Unity Developer</title>
+<meta name="description" content="Freelance 3D game artist and Unity developer. Stylised low-poly assets, game environments and playable Unity prototypes, delivered game-ready.">
+<meta property="og:title" content="Nayasha Shilpakar | 3D Game Artist & Unity Developer">
+<meta property="og:description" content="Stylised 3D game assets, environments and Unity prototypes. Available for freelance work.">
+<meta property="og:image" content="https://nayashaaa.github.io/images/games/traps-library.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0f14; --surface:#171922; --surface2:#1f2230; --text:#eef0f6; --muted:#9aa0b4;
+  --accent:#7c5cff; --accent2:#22d3a6; --line:#2a2e3e; --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:80px 0}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:36px;max-width:640px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(14,15,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-weight:800;text-decoration:none;font-size:1.1rem}
+.links{display:flex;gap:22px;align-items:center}
+.links a{text-decoration:none;color:var(--muted);font-size:.95rem}
+.links a:hover{color:var(--text)}
+.links a.btn{color:#06231b}
+@media(max-width:720px){.links a:not(.btn){display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid transparent;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent2);color:#06231b}
+.btn-ghost{border-color:var(--line);color:var(--text)}
+.btn-sm{padding:8px 16px;font-size:.9rem}
+
+/* hero */
+.hero{padding:72px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--accent2);background:rgba(34,211,166,.1);padding:6px 12px;border-radius:999px;margin-bottom:20px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent2)}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.1;font-weight:800;margin-bottom:18px}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);font-size:1.1rem;margin-bottom:28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:28px;margin-top:32px;flex-wrap:wrap}
+.trust div{font-size:.9rem;color:var(--muted)}
+.trust b{display:block;color:var(--text);font-size:1.4rem}
+.showcase{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.showcase .tile{aspect-ratio:1;border-radius:var(--radius);overflow:hidden;position:relative}
+.showcase .tile:first-child{grid-column:span 2;aspect-ratio:16/9}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+/* image tile with graceful fallback */
+.tile{background:linear-gradient(135deg,#2b2350,#123b3a);}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile .cap{position:absolute;left:10px;bottom:10px;font-size:.8rem;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:999px}
+
+/* services */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.95rem;margin-bottom:16px}
+.card ul{list-style:none;margin-bottom:20px}
+.card li{padding:5px 0 5px 24px;position:relative;font-size:.95rem}
+.card li::before{content:"✓";position:absolute;left:0;color:var(--accent2)}
+.price{font-weight:700;font-size:1.1rem}
+.price small{color:var(--muted);font-weight:400}
+
+/* work */
+.filters{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.filters button{background:var(--surface);border:1px solid var(--line);color:var(--muted);padding:8px 16px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem}
+.filters button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:960px){.work{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.work{grid-template-columns:1fr}}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.item .tile{aspect-ratio:4/3;position:relative;cursor:pointer;border:0;width:100%;display:block;color:inherit;font:inherit}
+.item .tile iframe{width:100%;height:100%;border:0}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.2);opacity:0;transition:opacity .2s}
+.tile:hover .play,.tile:focus .play{opacity:1}
+.play span{background:rgba(0,0,0,.7);padding:8px 14px;border-radius:999px;font-size:.85rem}
+.item .body{padding:18px}
+.item h3{font-size:1.05rem;margin-bottom:4px}
+.item p{color:var(--muted);font-size:.9rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tags span{font-size:.75rem;background:var(--surface2);padding:3px 10px;border-radius:999px;color:var(--muted)}
+
+/* games */
+.game{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:24px}
+@media(max-width:860px){.game{grid-template-columns:1fr}}
+.game .tile{aspect-ratio:16/9;border-radius:10px;overflow:hidden;position:relative;cursor:pointer;border:0;width:100%;color:inherit;font:inherit}
+.game .tile iframe{width:100%;height:100%;border:0}
+.game h3{font-size:1.4rem;margin-bottom:6px}
+.game p{color:var(--muted);margin-bottom:14px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.shots img{border-radius:8px;aspect-ratio:16/9;object-fit:cover}
+.game ul{color:var(--muted);margin:0 0 18px 18px;font-size:.95rem}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.step b{color:var(--accent);font-size:.85rem}
+.step h4{margin:6px 0}
+.step p{color:var(--muted);font-size:.9rem}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.about p{color:var(--muted);margin-bottom:14px}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills span{background:var(--surface);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:.9rem}
+
+/* contact */
+.contact{background:linear-gradient(135deg,#231c4a,#0f2f2c);border-radius:20px;padding:56px 32px;text-align:center}
+.contact p{color:#c9cbe0;max-width:560px;margin:0 auto 28px}
+.contact .cta{justify-content:center}
+.qform{max-width:520px;margin:32px auto 0;display:grid;gap:12px;text-align:left}
+.qform input,.qform textarea{width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:12px 14px;color:var(--text);font:inherit}
+.qform button{justify-content:center;border:0;cursor:pointer;font:inherit;font-weight:600}
+.socials{display:flex;gap:18px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.socials a{color:#c9cbe0;font-size:.95rem}
+footer{color:var(--muted);text-align:center;padding:32px 0;font-size:.85rem}
+</style>
 </head>
 <body>
 
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-
-  <!-- Nav -->
-  <nav>
-    <a href="#" class="nav-logo">N<span>.</span>S</a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#models">3D Models</a></li>
-      <li><a href="#game">Games</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <!-- Hero -->
-  <section class="hero" id="home">
-    <div class="hero-bg"></div>
-    <div class="hero-grid"></div>
-    <div class="hero-content">
-      <div class="hero-tag">Available for opportunities</div>
-      <h1>
-        Nayasha<br>
-        <span class="line2">Shilpakar</span><br>
-        <span class="line3">Game Developer</span>
-      </h1>
-      <p class="hero-desc">
-        Where <strong>art meets technology</strong> — crafting immersive worlds through 3D modelling, game design, and interactive experiences. Based in Nepal, building for the world.
-      </p>
-      <div class="hero-ctas">
-        <a href="#models" class="btn btn-primary">View 3D Work ↓</a>
-        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
-      </div>
-    </div>
-    <div class="hero-scroll">
-      <div class="scroll-line"></div>
-      Scroll
-    </div>
-  </section>
-
-  <!-- About -->
-  <section id="about">
-    <div class="section-header reveal">
-      <span class="section-num">01</span>
-      <h2>About Me</h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="about-grid">
-      <div class="about-text reveal">
-        <p>
-          I hold a <strong>BSc (Hons) in Computing</strong> and have always been drawn to the intersection of creativity and technology. For me, there's no better fusion of the two than <em>game development</em>.
-        </p>
-        <p>
-          My journey into 3D started with a personal project — recreating the buildings and spaces of my own college campus in Blender, from scratch. Every texture, every wall, every detail was crafted through careful observation and reference.
-        </p>
-        <p>
-          Those assets became the foundation of a <strong>survival game built in Unity</strong>, transforming familiar spaces into an interactive experience. I believe the best games are built on genuine places, stories, and emotion.
-        </p>
-        <div class="skills-list">
-          <span class="skill-tag orange">Blender</span>
-          <span class="skill-tag green">Unity</span>
-          <span class="skill-tag blue">3D Modelling</span>
-          <span class="skill-tag purple">Game Design</span>
-          <span class="skill-tag yellow">Texturing</span>
-          <span class="skill-tag orange">Asset Pipeline</span>
-          <span class="skill-tag green">C#</span>
-          <span class="skill-tag blue">BSc Computing</span>
-        </div>
-      </div>
-      <div class="about-stats reveal">
-        <div class="stat-card">
-          <div class="stat-num" style="color:var(--accent1)">8</div>
-          <div class="stat-label">3D Models Built</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" style="color:var(--accent3)">2</div>
-          <div class="stat-label">Game Developed</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" style="color:var(--accent4)">100%</div>
-          <div class="stat-label">Made from Scratch</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" style="color:var(--accent5)">∞</div>
-          <div class="stat-label">Passion for Games</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3D Models -->
-  <section id="models">
-    <div class="section-header reveal">
-      <span class="section-num">02</span>
-      <h2>3D Models</h2>
-      <div class="section-line"></div>
-    </div>
-    <p class="models-intro reveal">
-      A collection of 3D architectural models recreating buildings and spaces from my college campus — all modelled from scratch in Blender. Each model was built through careful observation, with attention to materials, textures, and spatial detail.
-    </p>
-
-    <div class="models-grid">
-      <!-- LoveChan -->
-<div class="model-card reveal">
-  <div class="sketchfab-embed-wrapper">
-    <iframe title="LoveChan"
-            src="https://sketchfab.com/models/cef4b2a465ff4d2eacef0107d1c0aa37/embed"
-            allowfullscreen allow="autoplay; fullscreen; xr-spatial-tracking">
-    </iframe>
-  </div>
-  <div class="model-info">
-    <span class="model-tag">Character · Low Poly</span>
-    <h3>LoveChan</h3>
-    <p>A stylized low-poly character model, inspired by a YouTube tutorial from Crashsune Official. Built and textured entirely in Blender — a chance to practice character topology, UV unwrapping, and stylized texturing outside of environment work.</p>
-    <div class="model-footer">
-      <span class="model-tool">Blender · GLB</span>
-      <a href="https://sketchfab.com/3d-models/lovechan-cef4b2a465ff4d2eacef0107d1c0aa37" target="_blank" class="model-link">View on Sketchfab →</a>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">Nayasha<span style="color:var(--accent)">.</span></a>
+    <div class="links">
+      <a href="#services">Services</a>
+      <a href="#work">3D Work</a>
+      <a href="#clients">Client work</a>
+      <a href="#games">Games</a>
+      <a href="#about">About</a>
+      <a class="btn btn-primary btn-sm" href="https://www.upwork.com/freelancers/~01bd3d55091b60231f" target="_blank" rel="noopener">Hire me</a>
     </div>
   </div>
-</div>
-<!--island-->
-<div class="model-card featured reveal">
-        div class="model-card reveal">
-  <div class="sketchfab-embed-wrapper">
-    <iframe title="Island Tower"
-            src="https://sketchfab.com/models/fdf4e38f05b24ade83f863429dafd6ed/embed"
-            allowfullscreen allow="autoplay; fullscreen; xr-spatial-tracking">
-          </iframe>
-        </div>
-        <div class="model-info">
-          <span class="model-tag">Architecture · Tower</span>
-          <h3>Island Tower</h3>
-          <p>A stylized, low-poly fantasy tower on a small floating island, hand-painted with vertex colors for a soft, storybook look. Features a shingled roof, wooden balcony, stone base, torches, and a small dock with crates, designed as a cozy game-ready environment piece.</p>
-          <div class="model-footer">
-            <span class="model-tool">Blender · GLB</span>
-            <a href="https://sketchfab.com/3d-models/island-fdf4e38f05b24ade83f863429dafd6ed" target="_blank" class="model-link">View on Sketchfab →</a>
-          </div>
-        </div>
-      </div>
-      <!-- Featured: London Block -->
-     <div class="model-card reveal">
-  <div class="sketchfab-embed-wrapper">
-    <iframe title="London Block"
-            src="https://sketchfab.com/models/7ab5221b73024c9cb36cf970e592b56a/embed"
-            allowfullscreen allow="autoplay; fullscreen; xr-spatial-tracking">
-          </iframe>
-        </div>
-        <div class="model-info">
-          <span class="model-tag">Architecture · Campus</span>
-          <h3>London Block</h3>
-          <p>The main building complex on campus. The left block is a three-storey management building; the right block houses tutorial classrooms with an open balcony corridor and external staircase.</p>
-          <div class="model-footer">
-            <span class="model-tool">Blender · GLB</span>
-            <a href="https://skfb.ly/pHrP9" target="_blank" class="model-link">View on Sketchfab →</a>
-          </div>
-        </div>
-      </div>
+</nav>
 
-      <!-- Alumni Block -->
-      <div class="model-card reveal">
-        <div class="sketchfab-embed-wrapper">
-          <iframe title="Alumni Block"
-            src="https://sketchfab.com/models/0e0e6c1cf13b41fb828de0426c31977d/embed"
-            allowfullscreen allow="autoplay; fullscreen; xr-spatial-tracking">
-          </iframe>
-        </div>
-        <div class="model-info">
-          <span class="model-tag">Architecture · Multi-storey</span>
-          <h3>Alumni Block</h3>
-          <p>A multi-storey building where most tutorial classes were held. Lower floors house student reading spaces; the top floor contains the college library.</p>
-          <div class="model-footer">
-            <span class="model-tool">Blender · GLB</span>
-            <a href="https://skfb.ly/pHrHQ" target="_blank" class="model-link">View on Sketchfab →</a>
-          </div>
-        </div>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="badge">Available for freelance projects</div>
+      <h1>Game-ready <span>3D assets</span> and Unity prototypes for indie games</h1>
+      <p>I'm Nayasha, a 3D game artist and Unity developer. I model stylised props, characters and environments in Blender and deliver them optimised and ready to drop into Unity or Unreal.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://www.upwork.com/freelancers/~01bd3d55091b60231f" target="_blank" rel="noopener">Hire me on Upwork</a>
+        <a class="btn btn-ghost" href="#work">See my work</a>
       </div>
-
-      <!-- Brit House -->
-      <div class="model-card reveal">
-        <div class="sketchfab-embed-wrapper">
-          <iframe title="Brit House"
-            src="https://sketchfab.com/models/74b38358a83b4ddc957eb1d3962fe1e8/embed"
-            allowfullscreen allow="autoplay; fullscreen; xr-spatial-tracking">
-          </iframe>
-        </div>
-        <div class="model-info">
-          <span class="model-tag">Architecture · 2 Storey</span>
-          <h3>Brit House</h3>
-          <p>A two-storey L-shaped building featuring a red hip roof, teal window frames, and a covered entrance canopy. Interior spaces were fully modelled including rooms and corridors.</p>
-          <div class="model-footer">
-            <span class="model-tool">Blender · GLB</span>
-            <a href="https://skfb.ly/pHrKW" target="_blank" class="model-link">View on Sketchfab →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Chiya Chautari -->
-      <div class="model-card reveal">
-        <div class="sketchfab-embed-wrapper">
-          <iframe title="Chiya Chautari"
-            src="https://sketchfab.com/models/d1c99ff976594853ae5af43641200855/embed"
-            allowfullscreen allow="autoplay; fullscreen; xr-spatial-tracking">
-          </iframe>
-        </div>
-        <div class="model-info">
-          <span class="model-tag">Open-air · Student Space</span>
-          <h3>Chiya Chautari</h3>
-          <p>A large open-air covered space primarily used for coursework and gatherings. Features a sweeping curved corrugated roof on a steel truss beam with traditional picnic-style seating.</p>
-          <div class="model-footer">
-            <span class="model-tool">Blender · GLB</span>
-            <a href="https://skfb.ly/pHrPM" target="_blank" class="model-link">View on Sketchfab →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Kumari Lounge -->
-      <div class="model-card reveal">
-        <div class="sketchfab-embed-wrapper">
-          <iframe title="Kumari Lounge"
-            src="https://sketchfab.com/models/02f462e3cb2b4ddeaacef648bddb0e38/embed"
-            allowfullscreen allow="autoplay; fullscreen; xr-spatial-tracking">
-          </iframe>
-        </div>
-        <div class="model-info">
-          <span class="model-tag">Open-air · Reading Space</span>
-          <h3>Kumari Lounge</h3>
-          <p>A covered seating area near the lecture halls — one of the campus reading spaces. Features a distinctive curved canopy roof, wooden columns, and modular table-and-chair seating.</p>
-          <div class="model-footer">
-            <span class="model-tool">Blender · GLB</span>
-            <a href="https://skfb.ly/pHrP6" target="_blank" class="model-link">View on Sketchfab →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Coffee Station -->
-      <div class="model-card reveal">
-        <div class="sketchfab-embed-wrapper">
-          <iframe title="Coffee Station"
-            src="https://sketchfab.com/models/e6d604b0db554d2dbc9030b72be765d7/embed"
-            allowfullscreen allow="autoplay; fullscreen; xr-spatial-tracking">
-          </iframe>
-        </div>
-        <div class="model-info">
-          <span class="model-tag">Open-air · Campus Life</span>
-          <h3>Coffee Station</h3>
-          <p>A casual open-air space where students grab coffee, have a quick snack, or work on coursework. I remember building this model while sitting there myself.</p>
-          <div class="model-footer">
-            <span class="model-tool">Blender · GLB</span>
-            <a href="https://skfb.ly/pHrKO" target="_blank" class="model-link">View on Sketchfab →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Momo Shop -->
-      <div class="model-card reveal">
-        <div class="sketchfab-embed-wrapper">
-          <iframe title="Momo Shop"
-            src="https://sketchfab.com/models/f4521dcfe6c14a0ab7bd03ac9bf542a9/embed"
-            allowfullscreen allow="autoplay; fullscreen; xr-spatial-tracking">
-          </iframe>
-        </div>
-        <div class="model-info">
-          <span class="model-tag">Kiosk · Campus Life</span>
-          <h3>Momo Shop</h3>
-          <p>A small takeaway kiosk serving momo — traditional Nepali dumplings — where students grab a quick bite. Features a dark wood exterior, open counter and pergola-style roof.</p>
-          <div class="model-footer">
-            <span class="model-tool">Blender · GLB</span>
-            <a href="https://skfb.ly/pHrQq" target="_blank" class="model-link">View on Sketchfab →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Security Booth -->
-      <div class="model-card reveal">
-        <div class="sketchfab-embed-wrapper">
-          <iframe title="Security Booth"
-            src="https://sketchfab.com/models/4764075ac1ea4f47929739e56524639a/embed"
-            allowfullscreen allow="autoplay; fullscreen; xr-spatial-tracking">
-          </iframe>
-        </div>
-        <div class="model-info">
-          <span class="model-tag">Structure · Gate</span>
-          <h3>Security Booth</h3>
-          <p>The guard post at the college gate entrance — the first structure visitors see arriving on campus. A compact blue metal hut with corrugated roof and service window.</p>
-          <div class="model-footer">
-            <span class="model-tool">Blender · GLB</span>
-            <a href="https://skfb.ly/pHrQE" target="_blank" class="model-link">View on Sketchfab →</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Game -->
-  <section id="game">
-    <div class="section-header reveal">
-      <span class="section-num">03</span>
-      <h2>Game Projects</h2>
-      <div class="section-line"></div>
-    </div>
-
-    <!-- Game Hero Card -->
-    <div class="game-hero reveal">
-      <div class="game-hero-text">
-        <div class="game-badge">🎮 Unity · First Person · Survival Horror</div>
-        <h3 class="game-title">Terror in<br><span>the Halls</span></h3>
-        <p class="game-tagline">Your campus. Your nightmare.</p>
-        <p class="game-desc">A first-person survival horror game set entirely within a 3D recreation of my real college campus — every building, every corridor, every space modelled from scratch in Blender. You are a student. Everyone else is a zombie. Find the antidote before they find you.</p>
-        <div class="game-ctas">
-          <a href="https://www.youtube.com/watch?v=pCvnRSRaO0k" target="_blank" class="btn btn-primary">▶ Watch Gameplay</a>
-          <a href="https://nayasha.itch.io/terror-in-the-halls" target="_blank" class="btn btn-ghost">Play on Itch.io →</a>
-        </div>
-      </div>
-      <div class="game-hero-visual">
-        <div class="game-video-wrapper">
-          <iframe width="100%" height="100%" src="https://www.youtube.com/embed/pCvnRSRaO0k" title="Terror in the Halls — Gameplay" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
+      <div class="trust">
+        <div><b>10+</b>3D models published</div>
+        <div><b>2</b>playable Unity games</div>
+        <div><b>2</b>Upwork contracts</div>
+        <div><b>48h</b>reply time</div>
       </div>
     </div>
-
-    <!-- Mechanics Grid -->
-    <div class="game-mechanics reveal">
-      <div class="mechanic-card">
-        <div class="mechanic-icon" style="color:var(--accent1)">🔪</div>
-        <h4>Melee Combat</h4>
-        <p>Arm yourself with a knife or baseball bat. No guns — every encounter requires nerve and timing. Get too close and it's over.</p>
-      </div>
-      <div class="mechanic-card">
-        <div class="mechanic-icon" style="color:var(--accent3)">🧪</div>
-        <h4>Search for the Antidote</h4>
-        <p>The antidote is hidden somewhere on campus. Explore familiar spaces — classrooms, lounges, corridors — while avoiding the horde.</p>
-      </div>
-      <div class="mechanic-card">
-        <div class="mechanic-icon" style="color:var(--accent4)">👁️</div>
-        <h4>Stealth & Sound</h4>
-        <p>Zombies react to sound. Move carefully, avoid detection, and plan your route. Running attracts attention — and attention gets you killed.</p>
-      </div>
-      <div class="mechanic-card">
-        <div class="mechanic-icon" style="color:var(--accent5)">❤️</div>
-        <h4>Health & Inventory</h4>
-        <p>Manage your health and carry limited items. Every decision matters — do you grab the health pack or push deeper into the building?</p>
-      </div>
+    <div class="showcase">
+      <div class="tile"><img src="images/games/traps-library.jpg" alt="Castle library room from Kingdom of Traps"><span class="cap">Kingdom of Traps</span></div>
+      <div class="tile"><img src="images/games/terror-zombie.jpg" alt="Zombie attack in Terror in the Halls"><span class="cap">Terror in the Halls</span></div>
+      <div class="tile"><img src="images/models/campus-cafe-blender.jpg" alt="Campus cafe scene modelled in Blender"><span class="cap">Blender scene</span></div>
     </div>
-
-    <!-- Dev Pipeline -->
-    <div class="game-pipeline reveal">
-      <h4 class="pipeline-title">Development Pipeline</h4>
-      <div class="pipeline-steps">
-        <div class="pipeline-step">
-          <div class="pipeline-num">01</div>
-          <div class="pipeline-text">
-            <strong>Campus Observation</strong>
-            <span>Studied and photographed every building on campus as reference</span>
-          </div>
-        </div>
-        <div class="pipeline-arrow">→</div>
-        <div class="pipeline-step">
-          <div class="pipeline-num">02</div>
-          <div class="pipeline-text">
-            <strong>3D Modelling in Blender</strong>
-            <span>Built all 8 campus buildings and spaces from scratch with textures</span>
-          </div>
-        </div>
-        <div class="pipeline-arrow">→</div>
-        <div class="pipeline-step">
-          <div class="pipeline-num">03</div>
-          <div class="pipeline-text">
-            <strong>Asset Export & Import</strong>
-            <span>Exported as GLB, imported into Unity with materials intact</span>
-          </div>
-        </div>
-        <div class="pipeline-arrow">→</div>
-        <div class="pipeline-step">
-          <div class="pipeline-num">04</div>
-          <div class="pipeline-text">
-            <strong>Game Development in Unity</strong>
-            <span>Built gameplay systems in C# — combat, AI, inventory, stealth</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Divider -->
-    <div class="game-divider reveal"></div>
-
-    <!-- Kingdom of Traps -->
-    <div class="game-hero reveal">
-      <div class="game-hero-text">
-        <div class="game-badge" style="color:var(--accent5);background:rgba(216,180,248,0.1);border-color:rgba(216,180,248,0.3)">🏰 Unity · First Person · Puzzle</div>
-        <h3 class="game-title">Kingdom<br><span style="color:var(--accent5)">of Traps</span></h3>
-        <p class="game-tagline" style="color:var(--accent5)">Every room hides a secret.</p>
-        <p class="game-desc">A first-person puzzle game set inside a mysterious castle. You wake up trapped — and must escape room by room, solving puzzles ranging from finding hidden keys and pressing secret buttons, to navigating laser puzzles and rooms that imprison you for no visible reason. Nothing is what it seems.</p>
-        <div class="game-ctas">
-          <a href="https://www.youtube.com/watch?v=9sKpt517pM0" target="_blank" class="btn btn-primary" style="background:var(--accent5);border-color:var(--accent5)">▶ Watch Gameplay</a>
-          <a href="https://nayasha.itch.io/kingdom-of-traps" target="_blank" class="btn btn-ghost">Play on Itch.io →</a>
-        </div>
-      </div>
-      <div class="game-hero-visual">
-        <div class="game-video-wrapper">
-          <iframe width="100%" height="100%" src="https://www.youtube.com/embed/9sKpt517pM0" title="Kingdom of Traps — Gameplay" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-      </div>
-    </div>
-
-    <!-- KoT Mechanics -->
-    <div class="game-mechanics reveal">
-      <div class="mechanic-card">
-        <div class="mechanic-icon" style="color:var(--accent5)">🔑</div>
-        <h4>Room Escape Puzzles</h4>
-        <p>Each room presents a unique challenge — find hidden keys, discover secret switches, or uncover interactions that aren't immediately obvious.</p>
-      </div>
-      <div class="mechanic-card">
-        <div class="mechanic-icon" style="color:var(--accent2)">🔦</div>
-        <h4>Laser & Mirror Mechanics</h4>
-        <p>Redirect beams of light using mirrors and prisms to unlock sealed doors. Precision and spatial thinking are key.</p>
-      </div>
-      <div class="mechanic-card">
-        <div class="mechanic-icon" style="color:var(--accent1)">🧠</div>
-        <h4>Psychological Traps</h4>
-        <p>Some rooms have no obvious exit — the player is trapped with no key, no button, no clue. The solution lies in thinking outside the room itself.</p>
-      </div>
-      <div class="mechanic-card">
-        <div class="mechanic-icon" style="color:var(--accent3)">🏰</div>
-        <h4>Castle Exploration</h4>
-        <p>Navigate through interconnected castle chambers — libraries, halls, dungeons, and bedrooms — each with its own atmosphere and puzzle logic.</p>
-      </div>
-    </div>
-
-    <!-- Divider -->
-    <div class="game-divider reveal"></div>
-
-    <!-- Someone's Barbie -->
-    <div class="game-hero reveal">
-      <div class="game-hero-text">
-        <div class="game-badge" style="color:var(--accent2);background:rgba(255,201,139,0.1);border-color:rgba(255,201,139,0.3)">📄 Concept Stage · Narrative · MA Research Project</div>
-        <h3 class="game-title">Someone's<br><span style="color:var(--accent2)">Barbie</span></h3>
-        <p class="game-tagline" style="color:var(--accent2)">It begins as a story about a girl. It becomes a story about who is telling it.</p>
-        <p class="game-desc">A third-person narrative game set in Kathmandu, Nepal, following a teenage girl named Sneha through school, family life, friendships, and the quiet moments in between. Structured in three acts, the game explores the relationship between control and identity — and what it means to finally move on your own terms. Planned as a central research and development project during my MA studies.</p>
-        <div class="game-ctas">
-          <a href="someonesBarbie.pdf" target="_blank" class="btn btn-primary" style="background:var(--accent2);border-color:var(--accent2);color:#1a1a1a">📄 Read Game Design Doc</a>
-        </div>
-      </div>
-      <div class="game-hero-visual concept-visual">
-        <span class="concept-quote-mark">"</span>
-        <p class="concept-quote">Is this me, or is this just what I was given?</p>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- Contact -->
-  <section id="contact">
-    <div class="section-header reveal">
-      <span class="section-num">04</span>
-      <h2>Get in Touch</h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="contact-inner">
-      <div class="contact-text reveal">
-        <h3>Let's build something great together.</h3>
-        <p>Whether you're from an admissions committee, a studio, or just want to connect — I'd love to hear from you.</p>
-        <div class="contact-links">
-<a href="https://mail.google.com/mail/?view=cm&to=nayashashilpakar9@gmail.com" target="_blank" class="contact-link">            <div class="contact-link-icon" style="background:rgba(255,143,171,0.1)">📧</div>
-            <div class="contact-link-text">
-              <div class="contact-link-label">Email</div>
-              <div class="contact-link-value"><span class="__cf_email__" data-cfemail="49272830283a21283a212025392822283b70092e24282025672a2624">[email&#160;protected]</span></div>
-            </div>
-          </a>
-          <a href="https://sketchfab.com/NayashaBuilds" target="_blank" class="contact-link">
-            <div class="contact-link-icon" style="background:rgba(168,230,207,0.1)">🎨</div>
-            <div class="contact-link-text">
-              <div class="contact-link-label">Sketchfab</div>
-              <div class="contact-link-value">View all 3D models</div>
-            </div>
-          </a>
-          <a href="https://nayasha.itch.io/" target="_blank" class="contact-link">
-            <div class="contact-link-icon" style="background:rgba(255,143,171,0.1)">🎮</div>
-            <div class="contact-link-text">
-              <div class="contact-link-label">Itch.io</div>
-              <div class="contact-link-value">Play my games</div>
-            </div>
-          </a>
-        </div>
-      </div>
-      <form action="https://formspree.io/f/xdawovvn" method="POST" class="contact-form reveal">
-  <div class="form-group">
-    <label>Your Name</label>
-    <input type="text" name="name" placeholder="e.g. Jane Smith">
   </div>
-  <div class="form-group">
-    <label>Email</label>
-    <input type="email" name="email" placeholder="jane@example.com">
-  </div>
-  <div class="form-group">
-    <label>Message</label>
-    <textarea name="message" placeholder="Tell me what you're thinking..."></textarea>
-  </div>
-  <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send Message →</button>
-</form>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <h2>What I can make for you</h2>
+    <p class="sub">Clear scope, fixed prices for small jobs, and files you can use straight away.</p>
+    <div class="grid3">
+      <div class="card">
+        <h3>3D game assets</h3>
+        <p>Props, items and low-poly characters in a stylised look.</p>
+        <ul><li>Clean, low-poly topology</li><li>UVs and textures or vertex colours</li><li>FBX, GLB or .blend delivery</li><li>2 rounds of revisions</li></ul>
+        <div class="price">From $30 <small>/ asset</small></div>
+      </div>
+      <div class="card">
+        <h3>Game environments</h3>
+        <p>Buildings, rooms and small levels modelled from references or photos.</p>
+        <ul><li>Modular pieces for easy level building</li><li>Real-world places recreated</li><li>Exterior and interior</li><li>Set up in a Unity scene if you want</li></ul>
+        <div class="price">From $120 <small>/ scene</small></div>
+      </div>
+      <div class="card">
+        <h3>Unity prototypes</h3>
+        <p>A playable first version of your idea to test and pitch.</p>
+        <ul><li>First-person or third-person controller</li><li>Combat, inventory, puzzles and AI in C#</li><li>Windows and WebGL builds</li><li>Clean, commented project</li></ul>
+        <div class="price">From $250 <small>/ prototype</small></div>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer>
-    <div>© 2025 <span>Nayasha Shilpakar</span> — Game Developer</div>
-    <div>Built with passion · Nepal 🇳🇵</div>
-  </footer>
+<section id="work" style="padding-top:20px">
+  <div class="wrap">
+    <h2>3D work</h2>
+    <p class="sub">Click any piece to rotate it in 3D. All modelled from scratch in Blender.</p>
+    <div class="filters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="char">Characters</button>
+      <button data-f="stylised">Stylised</button>
+      <button data-f="arch">Environments</button>
+    </div>
+    <div class="work" id="workGrid"></div>
+    <p style="margin-top:24px"><a href="https://sketchfab.com/NayashaBuilds" target="_blank" rel="noopener">See everything on Sketchfab →</a></p>
+  </div>
+</section>
 
-  <script src="main.js"></script>
+<section id="clients" style="padding-top:20px">
+  <div class="wrap">
+    <h2>Client work on Upwork</h2>
+    <p class="sub">Projects I've delivered for clients, beyond my own games.</p>
+    <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <div class="card">
+        <h3>Starseed: game story and design</h3>
+        <p>Wrote the story and game design for a client's game called Starseed, shaping its world, characters and narrative.</p>
+        <div class="tags"><span>Game design</span><span>Narrative</span><span>Upwork</span></div>
+      </div>
+      <div class="card">
+        <h3>Game QA testing</h3>
+        <p>Tested a client's game, finding and reporting bugs so the team could fix them before release.</p>
+        <div class="tags"><span>QA</span><span>Bug reporting</span><span>Upwork</span></div>
+      </div>
+    </div>
+    <p style="margin-top:20px"><a href="https://www.upwork.com/freelancers/~01bd3d55091b60231f" target="_blank" rel="noopener">See my Upwork profile →</a></p>
+  </div>
+</section>
+
+<section id="games" style="padding-top:20px">
+  <div class="wrap">
+    <h2>Games I've built</h2>
+    <p class="sub">Playable Unity games, from my own 3D assets to the C# gameplay.</p>
+
+    <div class="game">
+      <button class="tile" data-yt="pCvnRSRaO0k" aria-label="Play Terror in the Halls trailer">
+        <img src="images/games/terror-zombie.jpg" alt="Zombie attack in Terror in the Halls" loading="lazy">
+        <div class="play" style="opacity:1"><span>▶ Watch gameplay</span></div>
+      </button>
+      <div>
+        <h3>Terror in the Halls</h3>
+        <p>A first-person survival horror game set in a 3D recreation of a real college campus.</p>
+        <ul><li>Modelled all 8 campus buildings in Blender</li><li>Melee combat, stealth and sound-based zombie AI</li><li>Health and inventory systems in C#</li></ul>
+        <div class="cta"><a class="btn btn-primary btn-sm" href="https://nayasha.itch.io/terror-in-the-halls" target="_blank" rel="noopener">Play on itch.io</a></div>
+        <div class="tags"><span>Unity</span><span>C#</span><span>Blender</span><span>Horror</span></div>
+        <div class="shots"><img src="images/games/terror-knife.jpg" alt="Knife combat on the campus" loading="lazy"><img src="images/games/terror-inventory.jpg" alt="Inventory and objectives UI" loading="lazy"></div>
+      </div>
+    </div>
+
+    <div class="game">
+      <button class="tile" data-yt="9sKpt517pM0" aria-label="Play Kingdom of Traps trailer">
+        <img src="images/games/traps-hall.jpg" alt="Castle hall in Kingdom of Traps" loading="lazy">
+        <div class="play" style="opacity:1"><span>▶ Watch gameplay</span></div>
+      </button>
+      <div>
+        <h3>Kingdom of Traps</h3>
+        <p>A first-person escape-room puzzle game set inside a castle.</p>
+        <ul><li>Laser and mirror puzzle mechanics</li><li>Trap rooms and castle exploration</li><li>Puzzle logic written in C#</li></ul>
+        <div class="cta"><a class="btn btn-primary btn-sm" href="https://nayasha.itch.io/kingdom-of-traps" target="_blank" rel="noopener">Play on itch.io</a></div>
+        <div class="tags"><span>Unity</span><span>C#</span><span>Puzzle</span></div>
+        <div class="shots"><img src="images/games/traps-library.jpg" alt="Castle library room" loading="lazy"><img src="images/games/traps-hall.jpg" alt="Castle hall with long tables" loading="lazy"></div>
+      </div>
+    </div>
+
+    <p class="sub" style="margin-top:8px">In development: <a href="someonesBarbie.pdf">Someone's Barbie</a>, a narrative game set in Kathmandu (game design document).</p>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <h2>How we'll work</h2>
+    <p class="sub">Simple and predictable, so you always know what's next.</p>
+    <div class="steps">
+      <div class="step"><b>01</b><h4>Brief</h4><p>You send references, style and where the asset will be used.</p></div>
+      <div class="step"><b>02</b><h4>Quote</h4><p>I reply within 48 hours with a fixed price and delivery date.</p></div>
+      <div class="step"><b>03</b><h4>Preview</h4><p>You see a work-in-progress render and give feedback.</p></div>
+      <div class="step"><b>04</b><h4>Delivery</h4><p>Final files in your format, tested in engine.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="padding-top:20px">
+  <div class="wrap about">
+    <div>
+      <h2>About me</h2>
+      <p>I'm a game developer from Nepal with a BSc (Hons) in Computing, and I'm starting a Master's in gamified reality applications in Europe.</p>
+      <p>I got into 3D by recreating my college campus in Blender, then built a full Unity survival game on top of it. That's how I like to work: art and code together, so the assets I make actually work in a game.</p>
+    </div>
+    <div>
+      <h3 style="margin-bottom:14px">Tools</h3>
+      <div class="skills"><span>Blender</span><span>Unity</span><span>C#</span><span>Low-poly modelling</span><span>Texturing</span><span>Vertex painting</span><span>UV unwrapping</span><span>Level design</span><span>Game design</span><span>Sketchfab</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Have a project in mind?</h2>
+      <p>Tell me what you need. I'll reply within 48 hours with a quote and timeline.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://www.upwork.com/freelancers/~01bd3d55091b60231f" target="_blank" rel="noopener">Hire me on Upwork</a>
+        <a class="btn btn-ghost" href="mailto:nayashashilpakar9@gmail.com?subject=Project%20inquiry">nayashashilpakar9@gmail.com</a>
+      </div>
+      <form class="qform" action="https://formspree.io/f/xdawovvn" method="POST">
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="email" name="email" placeholder="Your email" required>
+        <textarea name="message" rows="4" placeholder="What do you need? Style, number of assets, deadline, budget..." required></textarea>
+        <button type="submit" class="btn btn-primary">Get a quote →</button>
+      </form>
+      <div class="socials">
+        <a href="https://sketchfab.com/NayashaBuilds" target="_blank" rel="noopener">Sketchfab</a>
+        <a href="https://nayasha.itch.io/" target="_blank" rel="noopener">itch.io</a>
+        <a href="https://www.linkedin.com/in/nayasha-shilpakar-997a57251/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/nayashaaa" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr">2026</span> Nayasha Shilpakar · 3D Game Artist & Unity Developer · Nepal</footer>
+
+<script>
+// Each model: Sketchfab id for the embed, and an optional still image in /images/models/
+const models = [
+  {t:"Campus Cafe Scene", d:"Furnished cafe and lounge layout, modelled for a game level.", f:"arch", img:"campus-cafe-blender.jpg", tags:["Blender","Environment","Level layout"]},
+  {t:"Island Tower", d:"Stylised floating-island tower, vertex coloured.", f:"stylised", id:"fdf4e38f05b24ade83f863429dafd6ed", img:"island.jpg", tags:["Blender","Low poly","Stylised"]},
+  {t:"LoveChan", d:"Low-poly anime-style character.", f:"char", id:"cef4b2a465ff4d2eacef0107d1c0aa37", img:"lovechan.jpg", tags:["Blender","Character","Low poly"]},
+  {t:"Campus Main Block", d:"Large campus complex modelled from photos.", f:"arch", id:"7ab5221b73024c9cb36cf970e592b56a", url:"https://skfb.ly/pHrP9", img:"london-block.jpg", tags:["Blender","Architecture"]},
+  {t:"Alumni Block", d:"Multi-storey building with library floor.", f:"arch", id:"0e0e6c1cf13b41fb828de0426c31977d", url:"https://skfb.ly/pHrHQ", img:"alumni-block.jpg", tags:["Blender","Architecture"]},
+  {t:"Brit House", d:"L-shaped building with interiors.", f:"arch", id:"74b38358a83b4ddc957eb1d3962fe1e8", url:"https://skfb.ly/pHrKW", img:"brit-house.jpg", tags:["Blender","Interior"]},
+  {t:"Momo Shop", d:"Small street-food kiosk, game-ready prop.", f:"arch", id:"f4521dcfe6c14a0ab7bd03ac9bf542a9", url:"https://skfb.ly/pHrQq", img:"momo-shop.jpg", tags:["Blender","Prop"]},
+];
+const grid = document.getElementById('workGrid');
+models.forEach(m=>{
+  const el = document.createElement('div');
+  el.className='item'; el.dataset.f=m.f;
+  el.innerHTML = `
+    <button class="tile" aria-label="Open ${m.t} in 3D">
+      <img src="images/models/${m.img}" alt="${m.t}" loading="lazy" onerror="this.remove()">
+      ${m.id||m.url ? `<div class="play"><span>${m.id ? '⟳ View in 3D' : 'Open on Sketchfab ↗'}</span></div>` : ''}
+    </button>
+    <div class="body"><h3>${m.t}</h3><p>${m.d}</p>
+    <div class="tags">${m.tags.map(x=>`<span>${x}</span>`).join('')}</div></div>`;
+  el.querySelector('.tile').addEventListener('click', e=>{
+    if(m.id){
+      e.currentTarget.innerHTML = `<iframe src="https://sketchfab.com/models/${m.id}/embed?autostart=1&ui_hint=0" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen title="${m.t}"></iframe>`;
+    } else if(m.url){ window.open(m.url,'_blank','noopener'); }
+  });
+  grid.appendChild(el);
+});
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.querySelectorAll('.item').forEach(i=>i.style.display = (b.dataset.f==='all'||i.dataset.f===b.dataset.f)?'':'none');
+}));
+// Load YouTube only when clicked
+document.querySelectorAll('[data-yt]').forEach(t=>t.addEventListener('click',()=>{
+  t.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${t.dataset.yt}?autoplay=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Gameplay video"></iframe>`;
+},{once:true}));
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
